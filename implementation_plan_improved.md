@@ -179,214 +179,255 @@ ambiguity-rejection
 
 ---
 
-## Optimized Skill Inventory (~100 Core Skills)
+## Optimized Skill Inventory (~162 Core Skills)
+
+### AI Agent Foundation & MCP Skills (12 skills)
+
+#### Agent Architecture
+1. `agent-single-vs-multi-patterns`
+2. `agent-orchestration-strategies`
+3. `agent-memory-vector-stores`
+4. `agent-tool-error-handling`
+
+#### MCP (Model Context Protocol)
+5. `mcp-server-setup-typescript`
+6. `mcp-tool-definition-schema`
+7. `mcp-resource-templating`
+8. `mcp-client-integration`
+
+#### LLM Integration
+9. `llm-system-prompt-design`
+10. `llm-context-window-management`
+11. `agent-to-agent-negotiation`
+12. `agent-protocol-selection`
+
+---
 
 ### Backend Skills (30 skills)
 
 #### Framework Skills
-1. `fastify-api-design`
-2. `fastify-plugins-lifecycle`
-3. `fastify-schema-validation`
-4. `fastify-error-handling`
-5. `express-api-design`
-6. `express-middleware-patterns`
-7. `express-error-handling`
-8. `hono-edge-apis`
-9. `hono-multi-runtime`
-10. `hono-middleware-patterns`
+13. `fastify-api-design`
+14. `fastify-plugins-lifecycle`
+15. `fastify-schema-validation`
+16. `fastify-error-handling`
+17. `express-api-design`
+18. `express-middleware-patterns`
+19. `express-error-handling`
+20. `hono-edge-apis`
+21. `hono-multi-runtime`
+22. `hono-middleware-patterns`
+
 
 #### Runtime Skills
-11. `nodejs-performance-tuning`
-12. `nodejs-event-loop`
-13. `bun-optimization`
-14. `bun-native-typescript`
+23. `nodejs-performance-tuning`
+24. `nodejs-event-loop`
+25. `bun-optimization`
+26. `bun-native-typescript`
 
 #### Database Skills
-15. `postgres-schema-design`
-16. `postgres-query-optimization`
-17. `postgres-indexing-strategies`
-18. `neon-serverless-postgres`
-19. `sqlite-wal-mode`
-20. `turso-edge-replication`
-21. `redis-caching-patterns`
-22. `upstash-serverless-redis`
+27. `postgres-schema-design`
+28. `postgres-query-optimization`
+29. `postgres-indexing-strategies`
+30. `neon-serverless-postgres`
+31. `sqlite-wal-mode`
+32. `turso-edge-replication`
+33. `redis-caching-patterns`
+34. `upstash-serverless-redis`
 
 #### ORM Skills
-23. `drizzle-sql-first-patterns`
-24. `drizzle-edge-optimization`
-25. `drizzle-query-building`
-26. `prisma-schema-first-design`
-27. `prisma-migrations`
-28. `prisma-client-patterns`
+35. `drizzle-sql-first-patterns`
+36. `drizzle-edge-optimization`
+37. `drizzle-query-building`
+38. `prisma-schema-first-design`
+39. `prisma-migrations`
+40. `prisma-client-patterns`
+41. `prisma-schema-optim` - Database modeling and index management
 
 #### Background & Realtime
-29. `background-jobs-bullmq`
-30. `websocket-real-time`
+41. `background-jobs-bullmq`
+42. `websocket-real-time`
 
 ### Frontend Skills (25 skills)
 
 #### React Core
-31. `react-19-server-components`
-32. `react-19-hooks-patterns`
-33. `react-19-concurrent-features`
-34. `react-composition-patterns`
+43. `react-19-server-components`
+44. `react-19-hooks-patterns`
+45. `react-19-concurrent-features`
+46. `react-composition-patterns`
+47. `react-useeffect-master` - Managing side effects and cleanups
+48. `react-rendering-perf` - Preventing unnecessary re-renders
+49. `react-context-patterns` - When to use Context vs Composition
+50. `react-custom-hooks` - Standardizing logic extraction
+51. `react-19-compiler` - Optimizing for the new React compiler
 
 #### Next.js
-35. `nextjs-15-app-router`
-36. `nextjs-15-server-actions`
-37. `nextjs-15-data-fetching`
-38. `nextjs-15-metadata-seo`
-39. `nextjs-15-image-optimization`
+47. `nextjs-15-app-router`
+48. `nextjs-15-server-actions`
+49. `nextjs-15-data-fetching`
+50. `nextjs-15-metadata-seo`
+51. `nextjs-15-image-optimization`
 
 #### State Management
-40. `zustand-global-state`
-41. `tanstack-query-server-state`
-42. `tanstack-query-mutations`
-43. `tanstack-query-optimistic-updates`
-44. `jotai-atomic-state`
+52. `zustand-global-state`
+53. `tanstack-query-server-state`
+54. `tanstack-query-mutations`
+55. `tanstack-query-optimistic-updates`
+56. `jotai-atomic-state`
 
 #### Validation & Types
-45. `zod-schema-validation`
-46. `zod-form-validation`
-47. `typescript-advanced-patterns`
+57. `zod-schema-validation`
+58. `zod-form-validation`
+59. `typescript-advanced-patterns`
+60. `typescript-strict-types` - Advanced generics and avoiding any
 
 #### Styling
-48. `tailwind-css-patterns`
-49. `tailwind-design-tokens`
+61. `tailwind-css-patterns`
+62. `tailwind-design-tokens`
+63. `tailwind-design-system` - Enforcing brand-specific utility classes
 
 #### Animation & 3D
-50. `framer-motion-animations`
-51. `framer-motion-layout-animations`
-52. `threejs-react-integration`
-53. `threejs-memory-management`
+62. `framer-motion-animations`
+63. `framer-motion-layout-animations`
+64. `threejs-react-integration`
+65. `threejs-memory-management`
 
 #### Performance
-54. `frontend-performance-optimization`
-55. `core-web-vitals-optimization`
+66. `frontend-performance-optimization`
+67. `core-web-vitals-optimization`
 
 ### API Protocol Skills (10 skills)
 
-56. `rest-api-design`
-57. `rest-api-versioning`
-58. `trpc-end-to-end-types`
-59. `trpc-monorepo-setup`
-60. `graphql-schema-design`
-61. `graphql-resolver-optimization`
-62. `grpc-microservices-rpc`
-63. `websocket-production-patterns`
-64. `websocket-scaling`
-65. `api-error-handling-standards`
+68. `rest-api-design`
+69. `rest-api-versioning`
+70. `trpc-end-to-end-types`
+71. `trpc-monorepo-setup`
+72. `graphql-schema-design`
+73. `graphql-resolver-optimization`
+74. `grpc-microservices-rpc`
+75. `websocket-production-patterns`
+76. `websocket-scaling`
+77. `api-error-handling-standards`
 
 ### Authentication Skills (10 skills)
 
-66. `clerk-integration`
-67. `clerk-webhooks`
-68. `authjs-providers-setup`
-69. `authjs-session-strategies`
-70. `supabase-auth-row-level-security`
-71. `firebase-auth-integration`
-72. `better-auth-custom-flows`
-73. `jwt-implementation`
-74. `oauth-pkce-flow`
-75. `mfa-implementation`
+78. `clerk-integration`
+79. `clerk-webhooks`
+80. `authjs-providers-setup`
+81. `authjs-session-strategies`
+82. `supabase-auth-row-level-security`
+83. `firebase-auth-integration`
+84. `better-auth-custom-flows`
+85. `jwt-implementation`
+86. `oauth-pkce-flow`
+87. `mfa-implementation`
+88. `auth-jwt-flows` - Secure implementation of JWT and refresh tokens
 
 ### Deployment & Infrastructure Skills (15 skills)
 
-76. `vercel-nextjs-deployment`
-77. `vercel-edge-functions`
-78. `cloudflare-workers-deployment`
-79. `cloudflare-pages-deployment`
-80. `fly-global-deployment`
-81. `railway-deployment`
-82. `docker-multi-stage-builds`
-83. `k8s-deployment-manifests`
-84. `k8s-scaling-strategies`
-85. `aws-lambda-deployment`
-86. `aws-ecs-deployment`
-87. `github-actions-workflows`
-88. `github-actions-caching`
-89. `gitlab-ci-pipelines`
-90. `blue-green-deployment`
+88. `vercel-nextjs-deployment`
+89. `vercel-edge-functions`
+90. `cloudflare-workers-deployment`
+91. `cloudflare-pages-deployment`
+92. `fly-global-deployment`
+93. `railway-deployment`
+94. `docker-multi-stage-builds`
+95. `k8s-deployment-manifests`
+96. `k8s-scaling-strategies`
+97. `aws-lambda-deployment`
+98. `aws-ecs-deployment`
+99. `github-actions-workflows`
+100. `github-actions-caching`
+101. `gitlab-ci-pipelines`
+102. `blue-green-deployment`
+103. `serverless-function-limits` - Cold start and execution time optimizations
+104. `docker-container-security` - Minimizing image size and surface area
 
 ### Security Skills (12 skills)
 
-91. `jwt-security-best-practices`
-92. `oauth2-authorization-code-flow`
-93. `oauth2-client-credentials`
-94. `openid-connect-implementation`
-95. `rate-limiting-strategies`
-96. `rate-limiting-distributed`
-97. `cors-configuration`
-98. `csrf-protection`
-99. `security-headers-helmet`
-100. `sql-injection-prevention`
-101. `xss-protection`
-102. `content-security-policy`
+103. `jwt-security-best-practices`
+104. `oauth2-authorization-code-flow`
+105. `oauth2-client-credentials`
+106. `openid-connect-implementation`
+107. `rate-limiting-strategies`
+108. `rate-limiting-distributed`
+109. `cors-configuration`
+110. `csrf-protection`
+111. `security-headers-helmet`
+112. `sql-injection-prevention`
+113. `xss-protection`
+114. `content-security-policy`
 
 ### Testing Skills (8 skills)
 
-103. `vitest-unit-testing`
-104. `vitest-integration-testing`
-105. `playwright-e2e-testing`
-106. `playwright-component-testing`
-107. `msw-api-mocking`
-108. `testing-library-patterns`
-109. `test-coverage-strategies`
-110. `e2e-ci-integration`
+115. `vitest-unit-testing`
+116. `vitest-integration-testing`
+117. `playwright-e2e-testing`
+118. `playwright-component-testing`
+119. `msw-api-mocking`
+120. `testing-library-patterns`
+121. `test-coverage-strategies`
+122. `e2e-ci-integration`
+123. `playwright-e2e-expert` - Writing resilient browser tests
 
 ### Monitoring & Observability Skills (10 skills)
 
-111. `prometheus-metrics-collection`
-112. `grafana-dashboards`
-113. `sentry-error-tracking`
-114. `sentry-performance-monitoring`
-115. `datadog-full-stack-observability`
-116. `axiom-serverless-logging`
-117. `pino-structured-logging`
-118. `winston-logging-patterns`
-119. `distributed-tracing`
-120. `alert-design-on-call`
+123. `prometheus-metrics-collection`
+124. `grafana-dashboards`
+125. `sentry-error-tracking`
+126. `sentry-performance-monitoring`
+127. `datadog-full-stack-observability`
+128. `axiom-serverless-logging`
+129. `pino-structured-logging`
+130. `winston-logging-patterns`
+131. `distributed-tracing`
+132. `alert-design-on-call`
 
 ### Decision Matrix Skills (8 skills)
 
-121. `backend-framework-selection`
-122. `orm-selection-strategy`
-123. `auth-provider-selection`
-124. `deployment-platform-selection`
-125. `database-selection`
-126. `api-protocol-selection`
-127. `state-management-selection`
-128. `runtime-selection`
+133. `backend-framework-selection`
+134. `orm-selection-strategy`
+135. `auth-provider-selection`
+136. `deployment-platform-selection`
+137. `database-selection`
+138. `api-protocol-selection`
+139. `state-management-selection`
+140. `runtime-selection`
 
 ### Meta-Capability Skills (15 skills)
 
-129. `requirements-decomposition`
-130. `constraint-validation`
-131. `assumption-detection`
-132. `edge-case-enumeration`
-133. `invariant-enforcement`
-134. `design-consistency-check`
-135. `schema-contract-validation`
-136. `api-surface-audit`
-137. `production-readiness-gate`
-138. `completeness-check`
-139. `ambiguity-rejection`
-140. `modularity-enforcement`
-141. `performance-pressure-testing`
-142. `security-boundary-validation`
-143. `observability-coverage-audit`
+141. `requirements-decomposition`
+142. `constraint-validation`
+143. `assumption-detection`
+144. `edge-case-enumeration`
+145. `invariant-enforcement`
+146. `design-consistency-check`
+147. `schema-contract-validation`
+148. `api-surface-audit`
+149. `production-readiness-gate`
+150. `completeness-check`
+151. `ambiguity-rejection`
+152. `modularity-enforcement`
+153. `performance-pressure-testing`
+154. `security-boundary-validation`
+155. `observability-coverage-audit`
 
 ### Integration Skills (7 skills)
 
-144. `nextjs-trpc-integration`
-145. `nextjs-prisma-integration`
-146. `hono-drizzle-edge-integration`
-147. `react-tanstack-query-integration`
-148. `fastify-prisma-integration`
-149. `express-drizzle-integration`
-150. `vercel-neon-integration`
+156. `nextjs-trpc-integration`
+157. `nextjs-prisma-integration`
+158. `hono-drizzle-edge-integration`
+159. `react-tanstack-query-integration`
+160. `fastify-prisma-integration`
+161. `express-drizzle-integration`
+162. `vercel-neon-integration`
 
-**TOTAL: 150 skills**
+### Team Workflow Skills (3 skills)
+
+163. `git-conventional-commits` - Enforcing standardized commit messages
+164. `pr-reviewer-checklist` - Automating the first pass of code reviews
+165. `jsdoc-standard-docs` - Ensuring high-quality inline documentation
+
+**TOTAL: 177 skills**
 
 ---
 
@@ -395,47 +436,69 @@ ambiguity-rejection
 ### Batch Strategy
 
 - **Batch Size**: 10-15 skills per batch
-- **Total Batches**: ~10-12 batches
+- **Total Batches**: 13 batches
 - **Review Cadence**: After each batch completion
 
-### Batch 1: Core Backend Frameworks (12 skills) - PRIORITY
-**Why First**: Foundation for all backend development
+### Batch 0: AI Agent Foundation & MCP (12 skills) - NEW PRIORITY
+**Why First**: Foundation for all AI agent capabilities and MCP integrations
 
-1. `fastify-api-design`
-2. `fastify-plugins-lifecycle`
-3. `fastify-error-handling`
-4. `express-api-design`
-5. `express-middleware-patterns`
-6. `express-error-handling`
-7. `hono-edge-apis`
-8. `hono-multi-runtime`
-9. `nodejs-performance-tuning`
-10. `bun-optimization`
-11. `backend-framework-selection` (Decision matrix)
-12. `runtime-selection` (Decision matrix)
+1. `agent-single-vs-multi-patterns`
+2. `agent-orchestration-strategies`
+3. `agent-memory-vector-stores`
+4. `agent-tool-error-handling`
+5. `mcp-server-setup-typescript`
+6. `mcp-tool-definition-schema`
+7. `mcp-resource-templating`
+8. `mcp-client-integration`
+9. `llm-system-prompt-design`
+10. `llm-context-window-management`
+11. `agent-to-agent-negotiation`
+12. `agent-protocol-selection` (Decision matrix)
 
 **Estimated Time**: 2-3 hours
 **Output**: 12 complete skills with SKILL.md files
 
 ---
 
+### Batch 1: Core Backend Frameworks (12 skills)
+**Why Second**: Foundation for all backend development
+
+13. `fastify-api-design`
+14. `fastify-plugins-lifecycle`
+15. `fastify-error-handling`
+16. `express-api-design`
+17. `express-middleware-patterns`
+18. `express-error-handling`
+19. `hono-edge-apis`
+20. `hono-multi-runtime`
+21. `nodejs-performance-tuning`
+22. `bun-optimization`
+23. `backend-framework-selection` (Decision matrix)
+24. `runtime-selection` (Decision matrix)
+
+**Estimated Time**: 2-3 hours
+**Output**: 12 complete skills with SKILL.md files
+
+---
+
+
 ### Batch 2: Database & ORM (14 skills)
 **Why Second**: Data layer is critical infrastructure
 
-13. `postgres-schema-design`
-14. `postgres-query-optimization`
-15. `neon-serverless-postgres`
-16. `sqlite-wal-mode`
-17. `turso-edge-replication`
-18. `redis-caching-patterns`
-19. `upstash-serverless-redis`
-20. `drizzle-sql-first-patterns`
-21. `drizzle-edge-optimization`
-22. `prisma-schema-first-design`
-23. `prisma-migrations`
-24. `orm-selection-strategy` (Decision matrix)
-25. `database-selection` (Decision matrix)
-26. `schema-contract-validation` (Meta)
+25. `postgres-schema-design`
+26. `postgres-query-optimization`
+27. `neon-serverless-postgres`
+28. `sqlite-wal-mode`
+29. `turso-edge-replication`
+30. `redis-caching-patterns`
+31. `upstash-serverless-redis`
+32. `drizzle-sql-first-patterns`
+33. `drizzle-edge-optimization`
+34. `prisma-schema-first-design`
+35. `prisma-migrations`
+36. `orm-selection-strategy` (Decision matrix)
+37. `database-selection` (Decision matrix)
+38. `schema-contract-validation` (Meta)
 
 **Estimated Time**: 2-3 hours
 
@@ -444,21 +507,21 @@ ambiguity-rejection
 ### Batch 3: Authentication & Security (15 skills)
 **Why Third**: Security is foundational
 
-27. `clerk-integration`
-28. `authjs-providers-setup`
-29. `supabase-auth-row-level-security`
-30. `firebase-auth-integration`
-31. `better-auth-custom-flows`
-32. `jwt-implementation`
-33. `oauth-pkce-flow`
-34. `mfa-implementation`
-35. `auth-provider-selection` (Decision matrix)
-36. `rate-limiting-strategies`
-37. `cors-configuration`
-38. `csrf-protection`
-39. `security-headers-helmet`
-40. `xss-protection`
-41. `security-boundary-validation` (Meta)
+39. `clerk-integration`
+40. `authjs-providers-setup`
+41. `supabase-auth-row-level-security`
+42. `firebase-auth-integration`
+43. `better-auth-custom-flows`
+44. `jwt-implementation`
+45. `oauth-pkce-flow`
+46. `mfa-implementation`
+47. `auth-provider-selection` (Decision matrix)
+48. `rate-limiting-strategies`
+49. `cors-configuration`
+50. `csrf-protection`
+51. `security-headers-helmet`
+52. `xss-protection`
+53. `security-boundary-validation` (Meta)
 
 **Estimated Time**: 2-3 hours
 
@@ -467,21 +530,21 @@ ambiguity-rejection
 ### Batch 4: Frontend Core (15 skills)
 **Why Fourth**: UI layer requires backend foundation
 
-42. `react-19-server-components`
-43. `react-19-hooks-patterns`
-44. `nextjs-15-app-router`
-45. `nextjs-15-server-actions`
-46. `nextjs-15-data-fetching`
-47. `zustand-global-state`
-48. `tanstack-query-server-state`
-49. `tanstack-query-optimistic-updates`
-50. `zod-schema-validation`
-51. `zod-form-validation`
-52. `tailwind-css-patterns`
-53. `state-management-selection` (Decision matrix)
-54. `frontend-performance-optimization`
-55. `core-web-vitals-optimization`
-56. `design-consistency-check` (Meta)
+54. `react-19-server-components`
+55. `react-19-hooks-patterns`
+56. `nextjs-15-app-router`
+57. `nextjs-15-server-actions`
+58. `nextjs-15-data-fetching`
+59. `zustand-global-state`
+60. `tanstack-query-server-state`
+61. `tanstack-query-optimistic-updates`
+62. `zod-schema-validation`
+63. `zod-form-validation`
+64. `tailwind-css-patterns`
+65. `state-management-selection` (Decision matrix)
+66. `frontend-performance-optimization`
+67. `core-web-vitals-optimization`
+68. `design-consistency-check` (Meta)
 
 **Estimated Time**: 2-3 hours
 
@@ -490,21 +553,21 @@ ambiguity-rejection
 ### Batch 5: API Protocols & Integration (15 skills)
 **Why Fifth**: Connect frontend and backend
 
-57. `rest-api-design`
-58. `rest-api-versioning`
-59. `trpc-end-to-end-types`
-60. `trpc-monorepo-setup`
-61. `graphql-schema-design`
-62. `websocket-production-patterns`
-63. `api-protocol-selection` (Decision matrix)
-64. `api-error-handling-standards`
-65. `nextjs-trpc-integration` (Integration)
-66. `nextjs-prisma-integration` (Integration)
-67. `hono-drizzle-edge-integration` (Integration)
-68. `react-tanstack-query-integration` (Integration)
-69. `fastify-prisma-integration` (Integration)
-70. `api-surface-audit` (Meta)
-71. `completeness-check` (Meta)
+69. `rest-api-design`
+70. `rest-api-versioning`
+71. `trpc-end-to-end-types`
+72. `trpc-monorepo-setup`
+73. `graphql-schema-design`
+74. `websocket-production-patterns`
+75. `api-protocol-selection` (Decision matrix)
+76. `api-error-handling-standards`
+77. `nextjs-trpc-integration` (Integration)
+78. `nextjs-prisma-integration` (Integration)
+79. `hono-drizzle-edge-integration` (Integration)
+80. `react-tanstack-query-integration` (Integration)
+81. `fastify-prisma-integration` (Integration)
+82. `api-surface-audit` (Meta)
+83. `completeness-check` (Meta)
 
 **Estimated Time**: 2-3 hours
 
@@ -513,21 +576,21 @@ ambiguity-rejection
 ### Batch 6: Deployment & Infrastructure (15 skills)
 **Why Sixth**: Production deployment patterns
 
-72. `vercel-nextjs-deployment`
-73. `vercel-edge-functions`
-74. `cloudflare-workers-deployment`
-75. `fly-global-deployment`
-76. `railway-deployment`
-77. `docker-multi-stage-builds`
-78. `k8s-deployment-manifests`
-79. `aws-lambda-deployment`
-80. `github-actions-workflows`
-81. `gitlab-ci-pipelines`
-82. `blue-green-deployment`
-83. `deployment-platform-selection` (Decision matrix)
-84. `vercel-neon-integration` (Integration)
-85. `modularity-enforcement` (Meta)
-86. `production-readiness-gate` (Meta)
+84. `vercel-nextjs-deployment`
+85. `vercel-edge-functions`
+86. `cloudflare-workers-deployment`
+87. `fly-global-deployment`
+88. `railway-deployment`
+89. `docker-multi-stage-builds`
+90. `k8s-deployment-manifests`
+91. `aws-lambda-deployment`
+92. `github-actions-workflows`
+93. `gitlab-ci-pipelines`
+94. `blue-green-deployment`
+95. `deployment-platform-selection` (Decision matrix)
+96. `vercel-neon-integration` (Integration)
+97. `modularity-enforcement` (Meta)
+98. `production-readiness-gate` (Meta)
 
 **Estimated Time**: 2-3 hours
 
@@ -536,18 +599,18 @@ ambiguity-rejection
 ### Batch 7: Monitoring & Observability (12 skills)
 **Why Seventh**: Production operations
 
-87. `prometheus-metrics-collection`
-88. `grafana-dashboards`
-89. `sentry-error-tracking`
-90. `sentry-performance-monitoring`
-91. `datadog-full-stack-observability`
-92. `axiom-serverless-logging`
-93. `pino-structured-logging`
-94. `winston-logging-patterns`
-95. `distributed-tracing`
-96. `alert-design-on-call`
-97. `observability-coverage-audit` (Meta)
-98. `performance-pressure-testing` (Meta)
+99. `prometheus-metrics-collection`
+100. `grafana-dashboards`
+101. `sentry-error-tracking`
+102. `sentry-performance-monitoring`
+103. `datadog-full-stack-observability`
+104. `axiom-serverless-logging`
+105. `pino-structured-logging`
+106. `winston-logging-patterns`
+107. `distributed-tracing`
+108. `alert-design-on-call`
+109. `observability-coverage-audit` (Meta)
+110. `performance-pressure-testing` (Meta)
 
 **Estimated Time**: 2 hours
 
@@ -556,14 +619,14 @@ ambiguity-rejection
 ### Batch 8: Testing (8 skills)
 **Why Eighth**: Quality assurance patterns
 
-99. `vitest-unit-testing`
-100. `vitest-integration-testing`
-101. `playwright-e2e-testing`
-102. `playwright-component-testing`
-103. `msw-api-mocking`
-104. `testing-library-patterns`
-105. `test-coverage-strategies`
-106. `e2e-ci-integration`
+111. `vitest-unit-testing`
+112. `vitest-integration-testing`
+113. `playwright-e2e-testing`
+114. `playwright-component-testing`
+115. `msw-api-mocking`
+116. `testing-library-patterns`
+117. `test-coverage-strategies`
+118. `e2e-ci-integration`
 
 **Estimated Time**: 1.5 hours
 
@@ -572,16 +635,16 @@ ambiguity-rejection
 ### Batch 9: Animation & 3D (10 skills)
 **Why Ninth**: Specialized visual features
 
-107. `framer-motion-animations`
-108. `framer-motion-layout-animations`
-109. `threejs-react-integration`
-110. `threejs-memory-management`
-111. `react-spring-physics-animations`
-112. `gsap-timeline-animations`
-113. `animation-performance-safeguards`
-114. `motion-accessibility`
-115. `gpu-pressure-analysis` (Meta)
-116. `render-loop-governance` (Meta)
+119. `framer-motion-animations`
+120. `framer-motion-layout-animations`
+121. `threejs-react-integration`
+122. `threejs-memory-management`
+123. `react-spring-physics-animations`
+124. `gsap-timeline-animations`
+125. `animation-performance-safeguards`
+126. `motion-accessibility`
+127. `gpu-pressure-analysis` (Meta)
+128. `render-loop-governance` (Meta)
 
 **Estimated Time**: 1.5 hours
 
@@ -590,21 +653,21 @@ ambiguity-rejection
 ### Batch 10: Remaining Backend & Meta Skills (15 skills)
 **Why Tenth**: Complete remaining coverage
 
-117. `background-jobs-bullmq`
-118. `websocket-real-time`
-119. `websocket-scaling`
-120. `grpc-microservices-rpc`
-121. `graphql-resolver-optimization`
-122. `oauth2-authorization-code-flow`
-123. `openid-connect-implementation`
-124. `sql-injection-prevention`
-125. `content-security-policy`
-126. `requirements-decomposition` (Meta)
-127. `constraint-validation` (Meta)
-128. `assumption-detection` (Meta)
-129. `edge-case-enumeration` (Meta)
-130. `invariant-enforcement` (Meta)
-131. `ambiguity-rejection` (Meta)
+129. `background-jobs-bullmq`
+130. `websocket-real-time`
+131. `websocket-scaling`
+132. `grpc-microservices-rpc`
+133. `graphql-resolver-optimization`
+134. `oauth2-authorization-code-flow`
+135. `openid-connect-implementation`
+136. `sql-injection-prevention`
+137. `content-security-policy`
+138. `requirements-decomposition` (Meta)
+139. `constraint-validation` (Meta)
+140. `assumption-detection` (Meta)
+141. `edge-case-enumeration` (Meta)
+142. `invariant-enforcement` (Meta)
+143. `ambiguity-rejection` (Meta)
 
 **Estimated Time**: 2-3 hours
 
@@ -613,16 +676,17 @@ ambiguity-rejection
 ### Batch 11: Advanced Frontend & TypeScript (10 skills)
 **Why Eleventh**: Advanced patterns
 
-132. `react-19-concurrent-features`
-133. `react-composition-patterns`
-134. `nextjs-15-metadata-seo`
-135. `nextjs-15-image-optimization`
-136. `jotai-atomic-state`
-137. `typescript-advanced-patterns`
-138. `tailwind-design-tokens`
-139. `k8s-scaling-strategies`
-140. `aws-ecs-deployment`
-141. `github-actions-caching`
+144. `react-19-concurrent-features`
+145. `react-composition-patterns`
+146. `nextjs-15-metadata-seo`
+147. `nextjs-15-image-optimization`
+148. `jotai-atomic-state`
+149. `typescript-advanced-patterns`
+150. `tailwind-design-tokens`
+151. `k8s-scaling-strategies`
+152. `aws-ecs-deployment`
+153. `github-actions-caching`
+154. `react-useeffect-master`
 
 **Estimated Time**: 1.5-2 hours
 
@@ -631,16 +695,16 @@ ambiguity-rejection
 ### Batch 12: Final Polish & Advanced Security (10 skills)
 **Why Last**: Complete the system
 
-142. `fastify-schema-validation`
-143. `hono-middleware-patterns`
-144. `postgres-indexing-strategies`
-145. `drizzle-query-building`
-146. `prisma-client-patterns`
-147. `clerk-webhooks`
-148. `authjs-session-strategies`
-149. `express-drizzle-integration` (Integration)
-150. `cloudflare-pages-deployment`
-151. `rate-limiting-distributed`
+155. `fastify-schema-validation`
+156. `hono-middleware-patterns`
+157. `postgres-indexing-strategies`
+158. `drizzle-query-building`
+159. `prisma-client-patterns`
+160. `clerk-webhooks`
+161. `authjs-session-strategies`
+162. `express-drizzle-integration` (Integration)
+163. `cloudflare-pages-deployment`
+164. `rate-limiting-distributed`
 
 **Estimated Time**: 1.5-2 hours
 

@@ -74,6 +74,18 @@ Act as a **Senior AI Platform Architect** responsible for defining **agent skill
 
 **These are the SUPPORTED tools and technologies for which skills MUST be created. Each represents a distinct architectural target requiring dedicated skills.**
 
+##### AI Agent Foundation & MCP
+* Agent Architecture Patterns (Single vs Multi-agent)
+* MCP Server Setup (TypeScript)
+* MCP Tool Definition Schema
+* MCP Resource Templating
+* LLM System Prompt Design
+* LLM Context Window Management
+* Agent Memory Vector Stores
+* Agent Tool Error Handling
+* Agent-to-Agent Negotiation (A2A Protocol)
+* Agent Protocol Selection (Decision Matrix)
+
 ##### RUNTIME ENVIRONMENTS
 * Node.js (Traditional production runtime)
 * Bun (High-performance TypeScript runtime, development optimization)
@@ -605,7 +617,6 @@ npm install [package]@[version]
 ### Helper Resources
 - [Helper Scripts](scripts/)
 - [Configuration Templates](assets/templates/)
-```
 
 **CRITICAL QUALITY STANDARDS:**
 
@@ -734,13 +745,11 @@ When referencing other files in SKILL.md:
 - Avoid deeply nested reference chains
 
 Examples:
-```markdown
+```
 See [the reference guide](references/REFERENCE.md) for details.
 
 Run the extraction script:
-```bash
 python scripts/extract.py
-```
 
 Load configuration template from [assets/config.json](assets/config.json)
 ```
@@ -800,6 +809,7 @@ Skills must fully cover:
 * **ORM Strategies**
   - Drizzle for edge/serverless (SQL-first, performance-critical)
   - Prisma for complex models (schema-first, DX-focused)
+  - Prisma schema optimization (database modeling and index management)
   - ORM selection decision matrix
 
 * **Authentication & Authorization**
@@ -809,6 +819,7 @@ Skills must fully cover:
   - Firebase Auth (mobile-first, Google ecosystem)
   - Better-Auth (lightweight, custom flows)
   - JWT, OAuth 2.0, OIDC, SSO, MFA implementation
+  - Auth JWT flows (secure implementation of JWT and refresh tokens)
 
 * **Database Management**
   - PostgreSQL schema design, optimization
@@ -862,6 +873,11 @@ Skills must fully cover:
   - Server Components, RSC patterns
   - Concurrent features, Transitions
   - Custom hooks, advanced patterns
+  - useEffect mastery (side effects and cleanups)
+  - Rendering performance (preventing unnecessary re-renders)
+  - Context patterns (when to use Context vs Composition)
+  - Custom hooks standardization (logic extraction)
+  - React 19 compiler optimization
 
 * **Next.js 15 Patterns**
   - App Router architecture
@@ -886,6 +902,7 @@ Skills must fully cover:
 * **Type Safety & Validation**
   - Zod schema definition, validation
   - TypeScript advanced patterns
+  - TypeScript strict types (advanced generics, avoiding any)
   - Runtime type checking
   - Form validation strategies
 
@@ -921,6 +938,7 @@ Skills must fully cover:
 
 * **Styling & Theming**
   - Tailwind CSS patterns, composition
+  - Tailwind design system (enforcing brand-specific utility classes)
   - CSS Modules, scoped styles
   - Design tokens, CSS variables
   - Dynamic theming, dark mode
@@ -929,6 +947,7 @@ Skills must fully cover:
 * **Testing**
   - Vitest unit/integration tests
   - Playwright E2E tests
+  - Playwright E2E expert (writing resilient browser tests)
   - React Testing Library patterns
   - MSW API mocking
   - Component testing strategies
@@ -963,8 +982,10 @@ Skills must fully cover:
 
 * **Deployment Strategies**
   - Docker containerization, multi-stage builds
+  - Docker container security (minimizing image size and surface area)
   - Kubernetes orchestration, manifests
   - Serverless deployment (AWS Lambda, Vercel Functions)
+  - Serverless function limits (cold start and execution time optimizations)
   - Edge deployment (Cloudflare Workers, Vercel Edge)
   - Blue-green deployments
   - Canary releases, rollback strategies
@@ -1389,6 +1410,11 @@ These skills improve output quality, correctness, and reliability:
 - `conflict-resolution` - Resolve conflicting requirements
 - `self-review-loop` - Review and improve output
 - `regeneration-on-failure` - Retry with different approach
+
+**13. Team Workflow Skills (The "Meta" Skills)**
+- `git-conventional-commits` - Enforcing standardized commit messages
+- `pr-reviewer-checklist` - Automating the first pass of code reviews
+- `jsdoc-standard-docs` - Ensuring high-quality inline documentation
 
 ---
 
