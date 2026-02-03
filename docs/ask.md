@@ -1848,6 +1848,90 @@ Before generating the first skill, verify the plan includes:
 
 ---
 
+#### CODE REFACTOR GUIDELINES
+
+When performing code refactoring, follow these best practices and leverage the appropriate skills from `.agent/skills/`.
+
+##### Refactoring Best Practices
+
+1. **Measure Before Optimizing** - Always profile and identify bottlenecks before refactoring for performance
+2. **Preserve Behavior** - Refactoring should not change functionality; ensure tests pass before and after
+3. **Small Incremental Changes** - Make small, focused changes that can be reviewed and tested independently
+4. **Maintain Type Safety** - Never regress on type safety; use strict TypeScript throughout
+5. **Document Decisions** - Record why refactoring was done for future maintainers
+6. **Follow Single Responsibility** - Each module/function should have one clear purpose
+7. **Eliminate Duplication** - DRY (Don't Repeat Yourself) - extract shared logic into utilities
+8. **Improve Naming** - Use clear, descriptive names for variables, functions, and classes
+9. **Reduce Complexity** - Break down complex functions; aim for functions under 50 lines
+10. **Add JSDoc Comments** - All refactored functions must have proper JSDoc documentation
+
+##### Skills for Code Refactoring
+
+**Architecture & Modularity:**
+- `modularity-enforcement` - Module boundary validation, circular dependency detection
+- `design-consistency-check` - Design pattern validation
+- `completeness-check` - Implementation completeness verification
+- `best-practice-alignment` - Pattern validation, code quality standards
+
+**Code Quality & Patterns:**
+- `deprecated-pattern-detection` - Legacy code identification, migration recommendations
+- `react-composition-patterns` - Component composition, compound components, render props
+- `react-rendering-perf` - Preventing unnecessary re-renders, memo, useMemo, useCallback
+- `react-context-patterns` - When to use Context vs Composition
+- `react-custom-hooks` - Logic extraction and standardization
+- `react-19-compiler` - Optimizing for the new React compiler
+
+**TypeScript & Type Safety:**
+- `typescript-advanced-patterns` - Generics, conditional types, mapped types
+- `typescript-strict-types` - Avoiding any, branded types, discriminated unions
+- `zod-schema-validation` - Runtime type validation
+
+**Performance Optimization:**
+- `frontend-performance-optimization` - Code splitting, lazy loading, memoization
+- `core-web-vitals-optimization` - LCP, FID, CLS improvements
+- `nodejs-performance-tuning` - Event loop, memory, clustering optimization
+- `postgres-query-optimization` - Query analysis, index optimization
+
+**Testing & Quality Assurance:**
+- `vitest-unit-testing` - Unit test patterns
+- `vitest-integration-testing` - Integration test patterns
+- `testing-library-patterns` - User-centric component testing
+- `test-coverage-strategies` - Coverage metrics and improvement
+
+**Review & Audit:**
+- `pr-reviewer-checklist` - Standardized code review checklists
+- `api-surface-audit` - API consistency and design standards
+- `security-boundary-validation` - Security architecture review
+- `observability-coverage-audit` - Metrics, logging, tracing completeness
+
+**Documentation:**
+- `jsdoc-standard-docs` - Inline documentation standards
+- `git-conventional-commits` - Standardized commit messages
+
+##### Refactoring Checklist
+
+```markdown
+## Pre-Refactor
+- [ ] Tests exist and pass for current implementation
+- [ ] Profiling data collected (if performance-related)
+- [ ] Scope clearly defined
+
+## During Refactor
+- [ ] Changes are incremental and focused
+- [ ] Type safety maintained or improved
+- [ ] No functionality changes
+- [ ] JSDoc comments added/updated
+
+## Post-Refactor
+- [ ] All existing tests pass
+- [ ] New tests added for new code paths
+- [ ] No circular dependencies introduced
+- [ ] Code review completed
+- [ ] Documentation updated
+```
+
+---
+
 #### VALIDATION
 
 Use the skills-ref reference library to validate skills:

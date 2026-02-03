@@ -986,3 +986,131 @@ Please respond with:
 3. Confirmation to proceed
 
 I'll then begin generating the skills according to your preferences.
+
+---
+
+## Code Refactor Guidelines
+
+When performing code refactoring, follow these best practices and leverage the appropriate skills from `.agent/skills/`.
+
+### Refactoring Best Practices
+
+1. **Measure Before Optimizing** - Always profile and identify bottlenecks before refactoring for performance
+2. **Preserve Behavior** - Refactoring should not change functionality; ensure tests pass before and after
+3. **Small Incremental Changes** - Make small, focused changes that can be reviewed and tested independently
+4. **Maintain Type Safety** - Never regress on type safety; use strict TypeScript throughout
+5. **Document Decisions** - Record why refactoring was done for future maintainers
+6. **Follow Single Responsibility** - Each module/function should have one clear purpose
+7. **Eliminate Duplication** - DRY (Don't Repeat Yourself) - extract shared logic into utilities
+8. **Improve Naming** - Use clear, descriptive names for variables, functions, and classes
+9. **Reduce Complexity** - Break down complex functions; aim for functions under 50 lines
+10. **Add JSDoc Comments** - All refactored functions must have proper JSDoc documentation
+
+### Skills for Code Refactoring
+
+#### Architecture & Modularity Skills
+
+| Skill | Purpose |
+|-------|---------|
+| `modularity-enforcement` | Module boundary validation, circular dependency detection |
+| `design-consistency-check` | Design pattern validation |
+| `completeness-check` | Implementation completeness verification |
+| `best-practice-alignment` | Pattern validation, code quality standards |
+| `conflict-resolution` | Resolving conflicts between patterns |
+
+#### Code Quality & Patterns Skills
+
+| Skill | Purpose |
+|-------|---------|
+| `deprecated-pattern-detection` | Legacy code identification, migration recommendations |
+| `react-composition-patterns` | Component composition, compound components, render props |
+| `react-rendering-perf` | Preventing unnecessary re-renders, memo, useMemo, useCallback |
+| `react-context-patterns` | When to use Context vs Composition |
+| `react-custom-hooks` | Logic extraction and standardization |
+| `react-19-compiler` | Optimizing for the new React compiler |
+| `react-useeffect-master` | Managing side effects and cleanups |
+
+#### TypeScript & Type Safety Skills
+
+| Skill | Purpose |
+|-------|---------|
+| `typescript-advanced-patterns` | Generics, conditional types, mapped types |
+| `typescript-strict-types` | Avoiding any, branded types, discriminated unions |
+| `zod-schema-validation` | Runtime type validation |
+
+#### Performance Optimization Skills
+
+| Skill | Purpose |
+|-------|---------|
+| `frontend-performance-optimization` | Code splitting, lazy loading, memoization |
+| `core-web-vitals-optimization` | LCP, FID, CLS improvements |
+| `nodejs-performance-tuning` | Event loop, memory, clustering optimization |
+| `nodejs-event-loop` | Understanding async behavior and blocking prevention |
+| `postgres-query-optimization` | Query analysis, index optimization |
+| `postgres-indexing-strategies` | Index design for performance |
+
+#### Testing & Quality Assurance Skills
+
+| Skill | Purpose |
+|-------|---------|
+| `vitest-unit-testing` | Unit test patterns |
+| `vitest-integration-testing` | Integration test patterns |
+| `testing-library-patterns` | User-centric component testing |
+| `test-coverage-strategies` | Coverage metrics and improvement |
+| `msw-api-mocking` | API mocking for tests |
+| `playwright-e2e-testing` | End-to-end testing |
+
+#### Review & Audit Skills
+
+| Skill | Purpose |
+|-------|---------|
+| `pr-reviewer-checklist` | Standardized code review checklists |
+| `api-surface-audit` | API consistency and design standards |
+| `security-boundary-validation` | Security architecture review |
+| `observability-coverage-audit` | Metrics, logging, tracing completeness |
+| `production-readiness-gate` | Pre-deployment validation |
+| `self-review-loop` | Self-reviewing generated code |
+
+#### Documentation Skills
+
+| Skill | Purpose |
+|-------|---------|
+| `jsdoc-standard-docs` | Inline documentation standards |
+| `git-conventional-commits` | Standardized commit messages |
+
+#### Meta-Skills for Refactoring
+
+| Skill | Purpose |
+|-------|---------|
+| `ambiguity-rejection` | Identifying unclear requirements |
+| `non-hardcoding-enforcement` | Detecting hardcoded values |
+| `anti-placeholder-detection` | Eliminating placeholder code |
+| `stack-version-awareness` | Validating technology versions |
+| `ecosystem-compatibility-check` | Library compatibility validation |
+| `regeneration-on-failure` | Handling failures and retries |
+
+### Refactoring Checklist
+
+```markdown
+## Pre-Refactor
+- [ ] Tests exist and pass for current implementation
+- [ ] Profiling data collected (if performance-related)
+- [ ] Scope clearly defined
+- [ ] Related skills reviewed from .agent/skills/
+
+## During Refactor
+- [ ] Changes are incremental and focused
+- [ ] Type safety maintained or improved
+- [ ] No functionality changes
+- [ ] JSDoc comments added/updated
+- [ ] Named exports used (export const X)
+- [ ] No hardcoded values introduced
+
+## Post-Refactor
+- [ ] All existing tests pass
+- [ ] New tests added for new code paths
+- [ ] No circular dependencies introduced
+- [ ] Code review completed
+- [ ] Documentation updated
+- [ ] Commits follow conventional format
+```
