@@ -35,13 +35,13 @@ New-Item -ItemType Directory -Force "$HOME\.agents" | Out-Null; Invoke-WebReques
 One-line run from GitHub (macOS/Linux):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Mahe5934/dotagents-sync/main/sync_agents.py | python3 - --apply
+curl -fsSL https://raw.githubusercontent.com/Mahe5934/dotagents-sync/refs/heads/main/sync_agents.py | python3 - --apply
 ```
 
 One-line run from GitHub (Windows PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/Mahe5934/dotagents-sync/main/sync_agents.py | python - --apply
+irm https://raw.githubusercontent.com/Mahe5934/dotagents-sync/refs/heads/main/sync_agents.py | python - --apply
 ```
 
 Run the local copy:
