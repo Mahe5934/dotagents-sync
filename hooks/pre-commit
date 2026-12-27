@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+set -eu
+
+# 1. Scan staged diff with Betterleaks v2
+if command -v betterleaks >/dev/null 2>&1; then
+  git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ \
+    | betterleaks stdin --git-diff --redact
+else
+  echo "[betterleaks] WARNING: betterleaks not found on PATH; skipping secret scan." >&2
+fi
+
+# 2. Chain repo-local pre-commit hook if present
+GIT_DIR="$(git rev-parse --git-dir 2>/dev/null || true)"
+LOCAL_HOOK="$GIT_DIR/hooks/pre-commit"
+if [ -n "$GIT_DIR" ] && [ -x "$LOCAL_HOOK" ]; then
+  exec "$LOCAL_HOOK" "$@"
+fi

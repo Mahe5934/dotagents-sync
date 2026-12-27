@@ -1,1 +1,13 @@
-tasklist.md
+# Local caches and backups created by sync_agents.py
+.backups/
+.downloads/
+*.bak
+*.part
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS
+.DS_Store
+Thumbs.db
