@@ -4,44 +4,26 @@ A single `~/.agents` hub for AI coding tools. The repo holds shared `skills/`, `
 
 `sync_agents.py` currently targets Windows (NTFS junctions + hard links). It links the hub into Claude Code, Codex, OpenCode, Kilo, Cursor, Gemini CLI, GitHub Copilot CLI and Zed, reconciles detached files edited by atomic saves, and can install/update `betterleaks-cli`, Ponytail, `headroom-ai` and `fastsh`.
 
-## Install
+## Install and run
 
-Clone straight into `~/.agents` (fresh machine):
-
-```bash
-git clone https://github.com/Mahe5934/dotagents-sync.git "$HOME/.agents"
-```
-
-Already have `~/.agents` and want to pull updates:
-
-```bash
-git -C "$HOME/.agents" pull --ff-only
-```
-
-Download the repo without git (macOS/Linux):
-
-```bash
-mkdir -p "$HOME/.agents" && curl -fsSL https://github.com/Mahe5934/dotagents-sync/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C "$HOME/.agents"
-```
-
-Download the repo without git (Windows PowerShell):
-
-```powershell
-New-Item -ItemType Directory -Force "$HOME\.agents" | Out-Null; Invoke-WebRequest https://github.com/Mahe5934/dotagents-sync/archive/refs/heads/main.zip -OutFile "$env:TEMP\dotagents-sync.zip"; Expand-Archive -Force "$env:TEMP\dotagents-sync.zip" "$env:TEMP\dotagents-sync"; Copy-Item -Recurse -Force "$env:TEMP\dotagents-sync\dotagents-sync-main\*" "$HOME\.agents"
-```
-
-## Run `sync_agents.py`
-
-One-line run from GitHub (macOS/Linux):
+One line from GitHub (macOS/Linux):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Mahe5934/dotagents-sync/refs/heads/main/sync_agents.py | python3 - --apply
 ```
 
-One-line run from GitHub (Windows PowerShell):
+One line from GitHub (Windows PowerShell):
 
 ```powershell
 irm https://raw.githubusercontent.com/Mahe5934/dotagents-sync/refs/heads/main/sync_agents.py | python - --apply
+```
+
+On `--apply` the script downloads `Mahe5934/dotagents-sync` into `~/.agents` if it is missing or empty (git clone, with archive download fallback), runs `git pull --ff-only` when `~/.agents` is a git checkout, then syncs all links.
+
+Manual clone into `~/.agents` (optional, fresh machine):
+
+```bash
+git clone https://github.com/Mahe5934/dotagents-sync.git "$HOME/.agents"
 ```
 
 Run the local copy:

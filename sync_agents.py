@@ -2,6 +2,7 @@ import argparse
 import datetime
 import difflib
 import hashlib
+import io
 import json
 import os
 import platform
@@ -10,6 +11,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import tarfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -23,6 +25,10 @@ DOWNLOAD_DIR = HUB / ".downloads"
 # Folders and master file inside ~/.agents
 HUB_DIRS = ["skills", "agents", "tasks", "rules", "commands", "instructions"]
 HUB_FILE = HUB / "AGENTS.md"
+
+HUB_REPO = "Mahe5934/dotagents-sync"
+HUB_REPO_URL = f"https://github.com/{HUB_REPO}.git"
+HUB_ARCHIVE_URL = f"https://github.com/{HUB_REPO}/archive/refs/heads/main.tar.gz"
 
 FASTSH_REPO = "QwinkleTee/fastsh"
 PONYTAIL_REPO = "DietrichGebert/ponytail"
@@ -313,6 +319,71 @@ def ensure_hub() -> None:
         (HUB / d).mkdir(parents=True, exist_ok=True)
     if not HUB_FILE.exists():
         HUB_FILE.touch()
+
+
+def hub_is_empty() -> bool:
+    return not HUB.exists() or not any(HUB.iterdir())
+
+
+def download_hub_archive() -> None:
+    req = urllib.request.Request(HUB_ARCHIVE_URL, headers=http_headers())
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        data = resp.read()
+    HUB.mkdir(parents=True, exist_ok=True)
+    hub_root = HUB.resolve()
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
+        for member in tar.getmembers():
+            parts = Path(member.name).parts
+            if len(parts) <= 1:
+                continue
+            target = (HUB / Path(*parts[1:])).resolve()
+            if hub_root not in target.parents and target != hub_root:
+                continue
+            if member.isdir():
+                target.mkdir(parents=True, exist_ok=True)
+            elif member.isfile():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                src = tar.extractfile(member)
+                if src:
+                    with open(target, "wb") as out:
+                        shutil.copyfileobj(src, out)
+
+
+def sync_hub(apply: bool) -> int:
+    """Bootstrap ~/.agents from the repo, or fast-forward an existing git checkout."""
+    if hub_is_empty():
+        if not apply:
+            print(f"{'[PENDING]':<17}~/.agents is missing or empty; --apply will download {HUB_REPO}")
+            return 0
+        try:
+            if shutil.which("git"):
+                HUB.parent.mkdir(parents=True, exist_ok=True)
+                res = run_cmd(["git", "clone", "--depth", "1", HUB_REPO_URL, str(HUB)])
+                if res.returncode == 0:
+                    print(f"{'[FIXED]':<17}~/.agents cloned from {HUB_REPO}")
+                    return 0
+            download_hub_archive()
+            print(f"{'[FIXED]':<17}~/.agents downloaded from {HUB_REPO}")
+            return 0
+        except Exception as exc:
+            print(f"{'[ERROR]':<17}~/.agents download: {exc}")
+            return 1
+
+    if (HUB / ".git").exists():
+        if not apply:
+            print(f"{'[OK]':<17}~/.agents is a git checkout of {HUB_REPO}")
+            return 0
+        if shutil.which("git"):
+            res = run_cmd(["git", "pull", "--ff-only"], cwd=HUB)
+            if res.returncode == 0:
+                print(f"{'[FIXED]':<17}~/.agents updated (git pull --ff-only)")
+            else:
+                lines = (res.stderr or res.stdout).strip().splitlines()
+                print(f"{'[WARN]':<17}~/.agents git pull: {lines[-1] if lines else f'exit {res.returncode}'}")
+        return 0
+
+    print(f"{'[OK]':<17}~/.agents exists (local files, not a git checkout)")
+    return 0
 
 
 def fastsh_asset_name() -> str:
@@ -624,12 +695,13 @@ def main() -> None:
     )
     args = parser.parse_args()
 
+    hub_errors = sync_hub(args.apply)
     if args.apply:
         ensure_hub()
 
-    tool_errors = 0
+    tool_errors = hub_errors
     if args.tools:
-        tool_errors = setup_tools(args.apply, args.fastsh_exe, args.headroom_preset)
+        tool_errors += setup_tools(args.apply, args.fastsh_exe, args.headroom_preset)
 
     print("=== ~/.agents Link Sync ===")
     counts = {
