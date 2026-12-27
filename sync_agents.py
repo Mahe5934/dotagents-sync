@@ -120,8 +120,8 @@ fi
 """
 
 
-def run_cmd(cmd: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, capture_output=True, text=True, cwd=str(cwd) if cwd else None)
+def run_cmd(cmd: list[str], cwd: Path | None = None, env: dict[str, str] | None = None) -> subprocess.CompletedProcess:
+    return subprocess.run(cmd, capture_output=True, text=True, cwd=str(cwd) if cwd else None, env=env)
 
 
 def http_headers(is_github: bool = False) -> dict[str, str]:
@@ -599,6 +599,39 @@ def setup_ponytail(apply: bool) -> int:
     return errors
 
     
+def ensure_fastsh_user_path(apply: bool) -> int:
+    """Persistently add the fastsh install dir to the Windows User PATH."""
+    if platform.system() != "Windows":
+        return 0
+    entry = str(HOME / "AppData" / "Local" / "fastsh")
+    res = run_cmd(
+        ["powershell", "-NoProfile", "-Command",
+         "[Environment]::GetEnvironmentVariable('Path', 'User')"]
+    )
+    if res.returncode != 0:
+        print(f"{'[ERROR]':<17}fastsh User PATH read: {(res.stderr or res.stdout).strip()}")
+        return 1
+    parts = [p for p in res.stdout.strip().split(";") if p.strip()]
+    if entry.rstrip("\\").lower() in {p.rstrip("\\").lower() for p in parts}:
+        print(f"{'[OK]':<17}User PATH includes {entry}")
+        return 0
+    if not apply:
+        print(f"{'[UPDATE]':<17}User PATH missing {entry} (--apply will add it)")
+        return 0
+    env = os.environ.copy()
+    env["FASTSH_USER_PATH"] = ";".join(parts + [entry])
+    res = run_cmd(
+        ["powershell", "-NoProfile", "-Command",
+         "[Environment]::SetEnvironmentVariable('Path', $env:FASTSH_USER_PATH, 'User')"],
+        env=env,
+    )
+    if res.returncode != 0:
+        print(f"{'[ERROR]':<17}fastsh User PATH write: {(res.stderr or res.stdout).strip()}")
+        return 1
+    print(f"{'[FIXED]':<17}User PATH += {entry}")
+    return 0
+
+
 def setup_fastsh(apply: bool, custom_exe: str | None) -> int:
     existing = find_existing_fastsh(custom_exe)
     installed_ver = get_cli_version([str(existing), "--version"]) if existing else None
@@ -626,7 +659,7 @@ def setup_fastsh(apply: bool, custom_exe: str | None) -> int:
                 f"{'[PENDING]':<17}fastsh: --apply will download {fastsh_asset_name()} "
                 f"({latest_tag or 'latest'}), verify SHA-256, and run install --with-rules"
             )
-        return 0
+        return ensure_fastsh_user_path(False)
 
     try:
         if custom_exe and Path(custom_exe).is_file():
@@ -646,7 +679,7 @@ def setup_fastsh(apply: bool, custom_exe: str | None) -> int:
         if res.returncode != 0:
             raise RuntimeError(res.stderr.strip() or res.stdout.strip())
         print(f"{'[FIXED]':<17}fastsh ({tag_label}) installed with --with-rules")
-        return 0
+        return ensure_fastsh_user_path(True)
     except Exception as exc:
         print(f"{'[ERROR]':<17}fastsh: {exc}")
         return 1
