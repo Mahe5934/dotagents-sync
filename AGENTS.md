@@ -34,6 +34,12 @@
 - **Temporary files:** Store all temporary generated scripts and files in `./tmp` inside the current workspace directory, never in `USERTEMP`.
 - **Never bypass hooks:** Never use `--no-verify` or `-n` on `git commit` or `git push`. If a pre-commit hook or secret scan fails, resolve the finding instead of skipping the check.
 
+## Web Search (DuckDuckGo, No API Key)
+- Run web searches with the `ddgs` CLI: `ddgs text -q "<query>" -m 5` (or `ddgs news -q "<query>" -m 5 -t w` for recent news). Verify availability first (`ddgs --version`); install via `pip install ddgs` if missing.
+- Keep `-m` at 3 to 5 to stay under context budgets. Avoid `-o json` unless you explicitly want a file written to disk; for JSON on stdout, use Python directly (`python -c "import json; from ddgs import DDGS; print(json.dumps(DDGS().text('<query>', max_results=5)))"`).
+- If `ddgs` is unavailable, fall back to an HTTP GET on `https://html.duckduckgo.com/html/?q=<url_encoded_query>` using your available fetch tool or `curl`. If it returns an empty body, HTTP 202/429, or a CAPTCHA page, wait a few seconds and retry once; do not loop.
+- Search results return titles, URLs, and snippets only. Once you pick the relevant link, retrieve the full page with your available web fetch tool or `curl` and extract only the relevant section.
+
 # Output & Guardrails
 
 - Do not use em dashes, and do not use semicolons as substitutes for em dashes.
