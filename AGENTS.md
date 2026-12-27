@@ -22,6 +22,7 @@
   - Cross-project patterns: `~/.agents/lessons.md` (Linux) or `%USERPROFILE%\.agents\lessons.md` (Windows)
 - **Required fields:** Date, Project, Tech Stack, Issue/Discovery, Root Cause, Prevention Rule, and Example.
 - **Session start:** Review both project and global `lessons.md` files before starting work.
+- **Sanitization rule for global lessons:** Never include project or client names, file paths, script names, schema/column names, or exact dataset counts in global `lessons.md`. If a project incident reveals a reusable pattern, write the full incident in the project file and only the abstract rule in the global file.
 
 # Coding & Git
 
