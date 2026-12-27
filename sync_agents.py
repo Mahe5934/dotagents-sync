@@ -72,7 +72,6 @@ LINKS = [
     (HOME / ".cursor" / "skills", HUB / "skills", "dir"),
     (HOME / ".cursor" / "agents", HUB / "agents", "dir"),
     (HOME / ".cursor" / "tasks", HUB / "tasks", "dir"),
-    (HOME / ".cursor" / "rules", HUB / "rules", "dir"),
     (HOME / ".cursor" / "commands", HUB / "commands", "dir"),
     (HOME / ".cursor" / "instructions", HUB / "instructions", "dir"),
     # Gemini CLI (natively reads ~/.agents/skills, so skills is omitted)
