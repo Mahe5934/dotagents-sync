@@ -1,7 +1,6 @@
 # Workspace & Shell
 
 - **Verify live state:** Always list directories and re-read files fresh before acting. Never rely on stale context, memory, or cached file listings.
-- **Default shell on Windows:** Use `fastsh` MCP tools (`run`, `run_batch`, `session`) whenever available. Fall back to the native shell only if `fastsh` is unavailable, returns a parse or unsupported flag error, or the command requires PowerShell cmdlets, loops, or shell functions.
 - **Context discipline:** Batch independent lookups with `run_batch`, pass `compact: true` for builds/tests/logs/diffs, and slice or narrow large file reads instead of dumping full outputs.
 
 # Workflow & Task Management
