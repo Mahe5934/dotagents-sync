@@ -19,7 +19,7 @@
 - **Capture triggers:** Record a lesson after any user correction, agent mistake, failed check, or non-obvious discovery.
 - **Where to write:**
   - Project-specific lessons: `<ProjectRoot>/.agents/tasks/lessons.md`
-  - Cross-project patterns: `~/.agents/lessons.md` (Linux) or `%USERPROFILE%\.agents\lessons.md` (Windows)
+  - Cross-project patterns: `~/.agents/tasks/lessons.md` (Linux) or `%USERPROFILE%\.agents\tasks\lessons.md` (Windows)
 - **Required fields:** Date, Project, Tech Stack, Issue/Discovery, Root Cause, Prevention Rule, and Example.
 - **Session start:** Review both project and global `lessons.md` files before starting work.
 - **Sanitization rule for global lessons:** Never include project or client names, file paths, script names, schema/column names, or exact dataset counts in global `lessons.md`. If a project incident reveals a reusable pattern, write the full incident in the project file and only the abstract rule in the global file.
