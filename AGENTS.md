@@ -14,6 +14,13 @@
 - **Keep changes minimal:** Prefer simple, root-cause fixes that touch only what is necessary. Avoid over-engineering simple fixes, and refactor hacky workarounds on non-trivial changes before finishing.
 - **Verify before done:** Never mark a task complete without proving it works via tests, logs, or diffs against `main`. Record a brief summary of results and verification in `<ProjectRoot>/.agents/tasks/review.md`.
 
+## Changelog (HARD RULE)
+
+- **Log in realtime:** Update `<ProjectRoot>/changelog.md` as you work, never at the end of the session.
+- **Trigger:** Log what changed and why before every `git commit` (or immediately after each working change if not a git repo).
+- **Create if missing:** If `<ProjectRoot>/changelog.md` does not exist, create it with the `# Changelog` heading.
+- **Preserve history:** Never edit, rewrite, or delete historical sections of `<ProjectRoot>/changelog.md`.
+
 # Lessons & Continuous Improvement
 
 - **Capture triggers:** Record a lesson after any user correction, agent mistake, failed check, or non-obvious discovery.
@@ -30,12 +37,13 @@
 - **Commit as you go:** Commit after each verified logical unit (core logic, scripts, tests, docs) before starting the next one. Never batch an entire task into a single final commit.
 - **Safe staging:** Stage explicit file paths only (never `git add .` or `git add -A`). Inspect `git diff --cached --stat` before every commit, and keep `.ua/` and `./tmp` unstaged.
 - **Destructive actions:** Never run `git push --force`, `git reset --hard`, `git branch -D`, or destructive deletes outside `./tmp` without explicit user approval.
-- - **Secrets & redaction:** Never commit, hardcode, or print API keys, tokens, passwords, `.env` values, private keys, credentials, or PII. Redact any sensitive values with `[REDACTED]` in agent conversations, session outputs, logs, code, and `.agents/` files, and avoid running commands that dump raw secrets into stdout.
+- **Secrets & redaction:** Never commit, hardcode, or print API keys, tokens, passwords, `.env` values, private keys, credentials, or PII. Redact any sensitive values with `[REDACTED]` in agent conversations, session outputs, logs, code, and `.agents/` files, and avoid running commands that dump raw secrets into stdout.
 - **Non-interactive execution:** Run non-interactive commands only. Never rely on interactive CLI prompts.
 - **Temporary files:** Store all temporary generated scripts and files in `./tmp` inside the current workspace directory, never in `USERTEMP`.
 - **Never bypass hooks:** Never use `--no-verify` or `-n` on `git commit` or `git push`. If a pre-commit hook or secret scan fails, resolve the finding instead of skipping the check.
 
 ## Web Search (DuckDuckGo, No API Key)
+
 - Run web searches with the `ddgs` CLI: `ddgs text -q "<query>" -m 5` (or `ddgs news -q "<query>" -m 5 -t w` for recent news). Verify availability first (`ddgs --version`); install via `pip install ddgs` if missing.
 - Keep `-m` at 3 to 5 to stay under context budgets. Avoid `-o json` unless you explicitly want a file written to disk; for JSON on stdout, use Python directly (`python -c "import json; from ddgs import DDGS; print(json.dumps(DDGS().text('<query>', max_results=5)))"`).
 - If `ddgs` is unavailable, fall back to an HTTP GET on `https://html.duckduckgo.com/html/?q=<url_encoded_query>` using your available fetch tool or `curl`. If it returns an empty body, HTTP 202/429, or a CAPTCHA page, wait a few seconds and retry once; do not loop.
